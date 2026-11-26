@@ -1,0 +1,28 @@
+# Сборка, зависимости и отчёты
+target/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+
+# Локальные настройки и закрытые данные
+.env
+.env.*
+!/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Редакторы и временные файлы
+.idea/
+.vscode/
+.runtime/
+.venv/
+*.log
+.DS_Store
+Thumbs.db

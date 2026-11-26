@@ -1,0 +1,41 @@
+name: cleanflow
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cleanflow}
+      POSTGRES_USER: ${POSTGRES_USER:-cleanflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cleanflow_dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-cleanflow}
+      DB_USER: ${POSTGRES_USER:-cleanflow}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-cleanflow_dev}
+      SERVER_ADDRESS: 0.0.0.0
+      APP_DEMO: ${APP_DEMO:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8088}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
