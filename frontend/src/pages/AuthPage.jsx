@@ -47,7 +47,7 @@ export default function AuthPage({ register = false }) {
     <section className="auth-intro">
       <Brand />
       <div className="auth-intro-content">
-        <h1>Рабочее пространство химчистки</h1>
+        <p className="auth-intro-title">Рабочее пространство химчистки</p>
         <ul>
           <li><Shirt size={20} />Цены и сроки в каталоге услуг</li>
           <li><PackageCheck size={20} />Оформление заявок и учёт изделий</li>
@@ -57,7 +57,7 @@ export default function AuthPage({ register = false }) {
     </section>
     <section className="auth-main">
       <div className="auth-card">
-        <h2>{register ? 'Создать аккаунт' : 'Войти в CleanFlow'}</h2>
+        <h1>{register ? 'Создать аккаунт' : 'Войти в CleanFlow'}</h1>
         <p>{register ? 'После регистрации вы сможете оформить заявку.' : 'Введите email и пароль своей учётной записи.'}</p>
         <form onSubmit={submit} className="stack">
           {register && <Input label="ФИО" name="fullName" autoComplete="name" placeholder="Иван Иванов" maxLength={120} required issue={issues.fullName} />}

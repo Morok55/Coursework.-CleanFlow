@@ -95,7 +95,7 @@ beforeEach(() => {
   request.mockReset()
   allPages.mockReset().mockResolvedValue(services)
 })
-afterEach(cleanup)
+afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 it('отправляет гостя на вход, показывает ошибку входа и восстанавливает доступ после успеха', async () => {
   const user = userEvent.setup()
@@ -275,6 +275,7 @@ it('ждёт обе даты отчёта и обновляет данные д�
 })
 
 it('показывает сводку и меню клиента, открывает сведения о проекте и завершает сессию', async () => {
+  vi.stubGlobal('matchMedia', () => new EventTarget())
   const user = userEvent.setup()
   request.mockResolvedValueOnce(client).mockResolvedValueOnce({
     totals: { totalOrders: 3 }, statuses: [{ status: 'NEW', value: 1 }, { status: 'READY', value: 1 }],
@@ -284,7 +285,9 @@ it('показывает сводку и меню клиента, открыва
   expect(await screen.findByRole('link', { name: /CF-9/ })).toHaveAttribute('href', '/orders/9')
   expect(screen.queryByRole('link', { name: 'Пользователи' })).not.toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Открыть меню' }))
-  await user.click(screen.getByRole('link', { name: 'Об авторе' }))
+  const menu = screen.getByRole('dialog', { name: 'Меню CleanFlow' })
+  await user.click(within(menu).getByRole('link', { name: 'Об авторе' }))
+  expect(menu).not.toBeVisible()
   expect(await screen.findByRole('heading', { name: 'Об авторе' })).toBeVisible()
   expect(screen.getByText('Руководитель')).toBeVisible()
   expect(screen.queryByRole('button', { name: 'Закрыть навигацию' })).not.toBeInTheDocument()

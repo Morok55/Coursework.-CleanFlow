@@ -74,10 +74,13 @@ export function ErrorNotice({ message, retry }) {
 
 export function DataTable({ columns, rows, empty = 'Записи не найдены' }) {
   if (!rows?.length) return <EmptyState title={empty} />
-  return <div className="table-scroll"><table>
-    <thead><tr>{columns.map(({ key, label, className }) => <th key={key} scope="col" className={className}>{label}</th>)}</tr></thead>
-    <tbody>{rows.map((row) => <tr key={row.id ?? row.account?.id} className={row.overdue ? 'row-overdue' : undefined}>
-      {columns.map(({ key, render, className }) => <td key={key} className={className}>{render ? render(row) : (row[key] || '—')}</td>)}
+  return <div className="table-scroll" tabIndex={0} aria-label="Таблица записей"><table className="record-table" role="table">
+    <thead role="rowgroup"><tr role="row">{columns.map(({ key, label, className }) => <th key={key} role="columnheader" scope="col" className={className}>{label}</th>)}</tr></thead>
+    <tbody role="rowgroup">{rows.map((row) => <tr role="row" key={row.id ?? row.account?.id} className={row.overdue ? 'row-overdue' : undefined}>
+      {columns.map(({ key, label, render, className }) => <td key={key} role="cell" className={className} data-column={key}>
+        <span className="mobile-cell-label" aria-hidden="true">{label}</span>
+        <div className="cell-value">{render ? render(row) : (row[key] || '—')}</div>
+      </td>)}
     </tr>)}</tbody>
   </table></div>
 }
