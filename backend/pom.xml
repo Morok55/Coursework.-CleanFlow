@@ -61,6 +61,7 @@
       <version>3.6.2</version>
       <executions>
         <execution>
+          <?m2e ignore?>
           <id>relative-coverage-output</id>
           <phase>process-test-classes</phase>
           <goals><goal>regex-property</goal></goals>
